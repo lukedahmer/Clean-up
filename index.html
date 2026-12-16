@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter Calendar</title>
+<meta name="description" content="Upcoming chapter events: meetings, socials, philanthropy and more.">
+<meta name="theme-color" content="#9b1b30">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Calendar">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Slab:wght@700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div class="crest" id="crest" aria-hidden="true"></div>
+    <div class="names">
+      <h1 id="chapterName">Chapter Calendar</h1>
+      <p id="tagline">Chapter events</p>
+    </div>
+    <button class="icon-btn" id="refresh" type="button" aria-label="Refresh events">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+    </button>
+  </div>
+  <section class="wrap next" id="next" aria-live="polite">
+    <p class="label">Loading events…</p>
+  </section>
+</header>
+
+<p class="notice" id="notice" role="status" hidden></p>
+
+<div class="wrap tabs" id="tabs" role="tablist" aria-label="Calendar views">
+  <button type="button" role="tab" id="tab-list" aria-controls="view-list" aria-selected="true">Upcoming</button>
+  <button type="button" role="tab" id="tab-month" aria-controls="view-month" aria-selected="false">Month</button>
+</div>
+
+<main class="wrap views" id="views" data-view="list">
+  <section id="view-list" role="tabpanel" aria-labelledby="tab-list"></section>
+  <section id="view-month" role="tabpanel" aria-labelledby="tab-month">
+    <div class="mhead">
+      <h2 id="mTitle">Month</h2>
+      <button class="btn small" type="button" id="mToday">Today</button>
+      <button class="icon-btn plain" type="button" id="mPrev" aria-label="Previous month">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="icon-btn plain" type="button" id="mNext" aria-label="Next month">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="grid" id="mGrid"></div>
+    <div class="daylist" id="mDay"></div>
+  </section>
+  <section id="view-embed" hidden></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2>Take it with you</h2>
+    <div class="cols">
+      <div>
+        <h3>Put it on your home screen</h3>
+        <p>Opens like an app, full screen, with the latest events every time.</p>
+        <button class="btn primary" type="button" id="getApp">Get the app</button>
+      </div>
+      <div>
+        <h3>Get events in your phone's calendar</h3>
+        <p>Subscribe once and every chapter event shows up next to your classes, with your usual reminders.</p>
+        <button class="btn" type="button" id="getSub">Subscribe</button>
+      </div>
+    </div>
+    <p class="fine">
+      <span id="updated"></span>
+      <a id="editLink" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener">Exec board: add or change events</a>
+    </p>
+  </div>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-in">
+    <button class="icon-btn plain close" type="button" id="sheetClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div id="sheetBody"></div>
+  </div>
+</dialog>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script src="app.js"></script>
+</body>
+</html>
