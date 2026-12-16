@@ -75,11 +75,22 @@ function applyBrand() {
   s.setProperty('--on-accent', textOn(accent));
   s.setProperty('--brand-fg-l', readableOn(brand, [255, 255, 255], 4.5));
   s.setProperty('--brand-fg-d', readableOn(brand, [19, 16, 21], 4.5));
+  // Labels use the accent color, unless it would vanish into the background (e.g. white on white): then the chapter color.
+  const onBg = (bg, sfx) => {
+    const useAccent = contrast(accent, bg) >= 1.6;
+    s.setProperty('--hl-bg-' + sfx, hex(useAccent ? accent : brand));
+    s.setProperty('--hl-ink-' + sfx, useAccent ? textOn(accent) : textOn(brand));
+  };
+  onBg([255, 255, 255], 'l');
+  onBg([19, 16, 21], 'd');
+  const bandAccent = contrast(accent, brand) >= 1.6;
+  s.setProperty('--hl-bg-band', bandAccent ? hex(accent) : textOn(brand));
+  s.setProperty('--hl-ink-band', bandAccent ? textOn(accent) : hex(brand));
   document.querySelector('meta[name="theme-color"]').setAttribute('content', hex(brand));
 
   $('chapterName').textContent = C.chapterName;
   $('tagline').textContent = C.tagline;
-  document.title = C.chapterName;
+  document.title = C.tagline ? C.chapterName + ' · ' + C.tagline : C.chapterName;
   const crest = $('crest');
   if (C.letters) crest.textContent = C.letters;
   else crest.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="33" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M6 19h36M16 5v8M32 5v8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><rect x="14" y="25" width="7" height="6" rx="1.5" fill="currentColor"/></svg>';
@@ -103,6 +114,7 @@ const kLong = KF({ weekday: 'long', month: 'long', day: 'numeric' });
 const kLongY = KF({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 const kShort = KF({ weekday: 'short', month: 'short', day: 'numeric' });
 const kMonth = KF({ month: 'long', year: 'numeric' });
+const zoneFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
 const fTime = new Intl.DateTimeFormat(undefined, { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
 const longDay = (k, today) => (k.slice(0, 4) !== today.slice(0, 4) ? kLongY : kLong).format(noon(k));
 
@@ -477,15 +489,28 @@ function subscribeSection() {
 
 /* ---------- Data loading ---------- */
 function demoItems() {
-  const base = new Date(); base.setHours(0, 0, 0, 0);
-  const at = (off, hr, min) => { const d = new Date(base); d.setDate(d.getDate() + off); d.setHours(hr, min || 0, 0, 0); return d; };
-  const dk = off => { const d = new Date(base); d.setDate(d.getDate() + off); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  // Sample events are built on the calendar's own clock, so they read right on any phone.
+  const today = keyOf(new Date());
+  const zoned = (k, hr, min) => {
+    const [y, m, d] = k.split('-').map(Number);
+    const wall = Date.UTC(y, m - 1, d, hr, min || 0);
+    let t = wall;
+    for (let i = 0; i < 2; i++) {
+      const p = {};
+      for (const x of zoneFmt.formatToParts(new Date(t))) p[x.type] = x.value;
+      const shown = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute);
+      t += wall - shown;
+    }
+    return new Date(t);
+  };
+  const at = (off, hr, min) => zoned(addDays(today, off), hr, min);
+  const dk = off => addDays(today, off);
   const timed = (id, summary, off, hr, min, mins, location, description, colorId) => ({
     id, summary, location, description, colorId,
     start: { dateTime: at(off, hr, min).toISOString() }, end: { dateTime: new Date(+at(off, hr, min) + mins * 6e4).toISOString() }
   });
   const allDay = (id, summary, off, days, location, description, colorId) => ({ id, summary, location, description, colorId, start: { date: dk(off) }, end: { date: dk(off + days) } });
-  const dow = base.getDay();
+  const dow = new Date(utc(today)).getUTCDay();
   const items = [];
   for (let w = -5; w < 12; w++) {
     items.push(timed('meeting' + w, 'Chapter meeting (mandatory)', (7 - dow) % 7 + 7 * w, 19, 0, 90, 'Chapter house, main room', 'Weekly business meeting for all actives. Business casual.', '11'));

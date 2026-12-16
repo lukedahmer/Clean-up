@@ -1,5 +1,5 @@
 /* Keeps the app opening when the signal is bad. Bump VERSION when you change files to refresh everyone's copy. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'chapter-cal-' + VERSION;
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'config.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];

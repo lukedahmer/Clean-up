@@ -7,6 +7,10 @@
   --brand-fg: var(--brand-fg-l);
   --accent: #f2c14e;
   --on-accent: #1b1300;
+  --hl-bg-l: #f2c14e; --hl-ink-l: #1b1300;
+  --hl-bg-d: #f2c14e; --hl-ink-d: #1b1300;
+  --hl-bg-band: #f2c14e; --hl-ink-band: #1b1300;
+  --hl-bg: var(--hl-bg-l); --hl-ink: var(--hl-ink-l);
   --bg: #fff;
   --ink: #17131a;
   --muted: #5e5866;
@@ -16,7 +20,7 @@
   --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #131015; --ink: #f4f1f6; --muted: #aaa3b1; --line: #2c2731; --soft: #1e1a21; --brand-fg: var(--brand-fg-d); }
+  :root { --bg: #131015; --ink: #f4f1f6; --muted: #aaa3b1; --line: #2c2731; --soft: #1e1a21; --brand-fg: var(--brand-fg-d); --hl-bg: var(--hl-bg-d); --hl-ink: var(--hl-ink-d); }
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -71,13 +75,14 @@ h1, h2, h3 { margin: 0; }
 
 .chip {
   display: inline-flex; align-items: center; min-height: 26px; padding: 2px 11px;
-  border-radius: 999px; background: var(--accent); color: var(--on-accent);
+  border-radius: 999px; background: var(--hl-bg); color: var(--hl-ink);
   font-size: 13px; font-weight: 700; white-space: nowrap;
 }
 .badge {
   display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
-  background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 700; white-space: nowrap;
+  background: var(--hl-bg); color: var(--hl-ink); font-size: 12px; font-weight: 700; white-space: nowrap;
 }
+.band .chip, .band .badge { background: var(--hl-bg-band); color: var(--hl-ink-band); }
 
 /* Notice */
 .notice {

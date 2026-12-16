@@ -1,14 +1,14 @@
 {
-  "name": "Chapter Calendar",
-  "short_name": "Calendar",
+  "name": "Theta Chi · Gamma Rho Chapter calendar",
+  "short_name": "ΘΧ Calendar",
   "description": "Upcoming chapter events",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#9b1b30",
-  "theme_color": "#9b1b30",
+  "background_color": "#ba0c2f",
+  "theme_color": "#ba0c2f",
   "icons": [
     {
       "src": "icons/icon-192.png",

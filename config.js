@@ -4,14 +4,16 @@
  */
 window.CALENDAR_CONFIG = {
   // Shown at the top of the app.
-  chapterName: "Chapter Calendar",
+  chapterName: "Theta Chi",
   // Your Greek letters, e.g. "ΣΧ". Leave empty to show a calendar icon instead.
-  letters: "",
-  tagline: "Chapter events",
+  letters: "ΘΧ",
+  tagline: "Gamma Rho Chapter calendar",
+  // Name under the icon on people's home screens (keep it short, about 12 characters).
+  appName: "ΘΧ Calendar",
 
   // Your chapter colors (hex). The app keeps text readable whatever you pick.
-  brandColor: "#9b1b30",
-  accentColor: "#f2c14e",
+  brandColor: "#ba0c2f",
+  accentColor: "#ffffff",
 
   // From Google Calendar: Settings → your chapter calendar → "Integrate calendar" → Calendar ID.
   // Leave empty to show sample events.
@@ -22,7 +24,7 @@ window.CALENDAR_CONFIG = {
   googleApiKey: "",
 
   // Time zone events are shown in, e.g. "America/Chicago". Empty = the viewer's phone setting.
-  timeZone: "",
+  timeZone: "America/New_York",
 
   // 0 = weeks start on Sunday, 1 = Monday.
   weekStartsOn: 0,
