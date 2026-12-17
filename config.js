@@ -21,7 +21,7 @@ window.CALENDAR_CONFIG = {
 
   // Optional but recommended: a browser API key for the Google Calendar API (see README).
   // Without it the app falls back to Google's standard embedded calendar.
-  googleApiKey: "",
+  googleApiKey: "AIzaSyBJplcsFy0TcklTa-OsDsTSbQ-4eysbkTA",
 
   // Time zone events are shown in, e.g. "America/Chicago". Empty = the viewer's phone setting.
   timeZone: "America/New_York",
