@@ -179,7 +179,8 @@ const isNow = (e, now, today) => e.allDay ? e.startKey <= today && today <= e.en
 function timeText(e) {
   if (e.allDay) return e.startKey === e.endKey ? 'All day' : 'Through ' + kShort.format(noon(e.endKey));
   if (+e.end === +e.start) return fTime.format(e.start);
-  if (e.startKey === e.endKey && fTime.formatRange) { try { return fTime.formatRange(e.start, e.end); } catch (_) { /* fall through */ } }
+  // formatRange adds dates when the range crosses midnight, so only use it within one day.
+  if (keyOf(e.start) === keyOf(e.end) && fTime.formatRange) { try { return fTime.formatRange(e.start, e.end); } catch (_) { /* fall through */ } }
   return fTime.format(e.start) + ' – ' + fTime.format(e.end);
 }
 function whenText(e, today) {
@@ -316,13 +317,13 @@ function renderNext(now, today) {
       h('p', { class: 'where', text: 'New events show up here as soon as the exec board adds them.' }));
     return;
   }
-  box.replaceChildren(
+  box.replaceChildren(...[
     h('p', { class: 'label' }, 'Next up', h('span', { class: 'chip', text: countdown(e, now, today) }), e.flagged ? h('span', { class: 'badge', text: badgeText }) : null),
     h('h2', { text: e.title }),
     h('p', { class: 'when', text: whenText(e, today) }),
     e.location ? h('p', { class: 'where', text: e.location }) : null,
     h('button', { class: 'btn', type: 'button', onclick: () => openEvent(e), text: 'Details' })
-  );
+  ].filter(Boolean));
 }
 
 function row(e, showDate, dayKey, today) {
