@@ -17,7 +17,7 @@ window.CALENDAR_CONFIG = {
 
   // From Google Calendar: Settings → your chapter calendar → "Integrate calendar" → Calendar ID.
   // Leave empty to show sample events.
-  googleCalendarId: "",
+  googleCalendarId: "efa5d2f58201e39f2da87fea0562db839bf8a1df9981d3279b5a62f3740f9522@group.calendar.google.com",
 
   // Optional but recommended: a browser API key for the Google Calendar API (see README).
   // Without it the app falls back to Google's standard embedded calendar.
